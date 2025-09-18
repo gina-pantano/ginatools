@@ -247,10 +247,11 @@ def read_wannbandproj(wann_dir):
     # Paths to required files
     wann_file = os.path.join(wann_dir, 'wannier90_band.dat')
     wann_label = os.path.join(wann_dir, 'wannier90_band.labelinfo.dat')
-    
+    wann_kpt = os.path.join(wann_dir, 'wannier90_band.kpt')
+
     # Obtain band structure data from wannier90_band.dat
     wann_data = np.loadtxt(wann_file)
-    wann_kpoints = np.unique(wann_data[:, 0])
+    wann_kpoints = np.loadtxt(wann_kpt,skiprows=1)
     wann_bands = np.reshape(wann_data, (len(wann_data) // len(wann_kpoints), len(wann_kpoints), 3))
     
     ## OBTAIN BAND STRUCTURE HIGH SYMMETRY LABELS ##
@@ -268,5 +269,3 @@ def read_wannbandproj(wann_dir):
     labels, positions = zip(*tick_data)
     
     return wann_kpoints, wann_bands, labels, positions
-
-
